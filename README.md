@@ -1,42 +1,85 @@
-# Ex02 Django ORM Web Application
-## Date: 
+﻿# EX02 - ORM WEB APPLICATION
+
+**Name:** Jaiharikumar S  
+**Register Number:** 26013148  
+**Department:** B.E. Computer Science and Engineering  
+**College:** Saveetha Engineering College
 
 ## AIM
-To develop a Django Application to store and retrieve data from a Vehicle Service Database platform using Object Relational Mapping(ORM).
+
+To develop a Django application to store and retrieve data from a Course Registration database using Object Relational Mapping (ORM).
+
+## SOFTWARE REQUIRED
+
+- Python
+- Django
+- Visual Studio Code
+- SQLite
+- Git and GitHub
 
 ## DESIGN STEPS
 
-### STEP 1:
-Clone the problem from GitHub
+1. Create a Django project named courseproject.
+2. Create a Django application named registration.
+3. Define the CourseRegistration model.
+4. Configure the application in settings.py.
+5. Register the model in the Django admin panel.
+6. Perform database migrations.
+7. Insert ten course registration records using ORM.
+8. Create a superuser and access the admin panel.
+9. Retrieve database records using Django ORM.
+10. Generate an HTML demonstration page and deploy it using GitHub Pages.
 
-### STEP 2:
-Create a new app in Django project
+## DATABASE STRUCTURE
 
-### STEP 3:
-Enter the code for admin.py and models.py
+Table Name: course_registration
 
-### STEP 4:
-Detect changes and create migration files that describe how to modify the database schema
-
-### STEP 5:
-Execute the migration files and update the database schema to match your Django models
-
-### STEP 6:
-Create a superuser with full access rights to all models and data through the admin interface.
-
-### STEP 7:
-Apply the migration files of the created app to the database
-
-### STEP 8:
-Execute Django admin using localhost and create details for 10 entries
+| Field | Data Type |
+|---|---|
+| registration_id | AutoField (Primary Key) |
+| student_name | CharField |
+| register_number | CharField |
+| course_name | CharField |
+| department | CharField |
+| semester | IntegerField |
+| email | EmailField |
 
 ## PROGRAM
 
+- [Database Model](registration/models.py)
+- [Admin Configuration](registration/admin.py)
+- [Sample Records](seed_data.py)
+- [Website Generator](generate_site.py)
+- [HTML Website](index.html)
 
+## EXECUTION
+
+```bash
+python -m pip install django
+python manage.py migrate
+python manage.py shell -c "exec(open('seed_data.py', encoding='utf-8-sig').read())"
+python manage.py createsuperuser
+python manage.py runserver
+```
+
+Local Admin Panel: http://127.0.0.1:8000/admin/
 
 ## OUTPUT
 
+### Django Admin Panel
 
+![Admin Output](admin-output.png)
+
+### Course Registration Website
+
+![Website Output](website-output.png)
+
+## LIVE WEBSITE
+
+https://jaiharikumar.github.io/EXP-ORM/
+
+The GitHub Pages website displays a static export of the records retrieved using Django ORM. The Django backend runs locally.
 
 ## RESULT
-Thus the program for creating vehicle service Database using ORM hss been executed successfully.
+
+Thus, a Django application was successfully developed to store and retrieve ten records from a Course Registration database using Object Relational Mapping (ORM).
